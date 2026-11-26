@@ -1,0 +1,17 @@
+# Apache publica toda la carpeta del proyecto (C:\xampp\htdocs\gestionate).
+# Solo app/ y landing/ son para el navegador: lo demás (script de la base con
+# hashes de contraseñas, historial de Git, notas internas) se bloquea.
+
+# No mostrar el listado de archivos de una carpeta sin index
+Options -Indexes
+
+# Carpetas internas: responden 404, como si no existieran
+RedirectMatch 404 /\.git(/|$)
+RedirectMatch 404 /\.claude(/|$)
+RedirectMatch 404 /database(/|$)
+
+# Archivos sueltos (en cualquier carpeta): notas en Markdown, scripts SQL,
+# respaldos y este mismo archivo. Responden 403.
+<FilesMatch "(\.(md|sql|bak)|^\.ht.*)$">
+    Require all denied
+</FilesMatch>
