@@ -64,12 +64,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Iniciar sesión';
+$claseBody    = 'pagina-login';   // el degradado cubre toda la página, pie incluido
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="login">
     <form class="tarjeta login__form" method="post" action="login.php" novalidate>
         <h1 class="marca">
-            <img class="marca__icono marca__icono--grande" src="img/icono.png" alt="" width="52" height="52">Gesti<span>Ó</span>nate
+            <img class="marca__icono marca__icono--grande" src="img/icono-claro.svg" alt="" width="52" height="52">Gesti<span>Ó</span>nate
         </h1>
         <p class="sub">Pedidos y stock de tu cocina, en orden.</p>
 

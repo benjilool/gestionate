@@ -132,7 +132,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="text" name="descripcion" value="<?= e($form['descripcion']) ?>"
                        maxlength="<?= MAX_DESCRIPCION ?>">
             </label>
-            <button class="btn btn--grande btn--listo" type="submit">Guardar</button>
+            <button class="btn btn--grande btn--confirmar" type="submit">Guardar</button>
             <?php if ($editar): ?><a class="cancelar" href="categorias.php">Cancelar</a><?php endif; ?>
         </form>
     </section>

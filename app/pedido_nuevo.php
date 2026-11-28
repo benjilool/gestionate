@@ -197,7 +197,7 @@ require __DIR__ . '/includes/header.php';
             </section>
         <?php endforeach; ?>
 
-        <button class="btn btn--grande btn--listo" type="submit">Enviar a cocina</button>
+        <button class="btn btn--grande btn--confirmar" type="submit">Enviar a cocina</button>
     </form>
     <?php endif; ?>
 </main>

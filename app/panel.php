@@ -1,6 +1,7 @@
 <?php
 /** Panel de administrador y garzón: resumen del turno y accesos a los módulos. */
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/formato.php';
 $usuario = requerirRol(['administrador', 'garzon']);
 $db = obtenerConexion();
 
@@ -46,8 +47,8 @@ require __DIR__ . '/includes/header.php';
                 <?php foreach ($alertas as $a): ?>
                     <tr>
                         <td><?= e($a['nombre']) ?></td>
-                        <td><?= e($a['stock_actual'] . ' ' . $a['unidad_medida']) ?></td>
-                        <td><?= e($a['stock_minimo_alerta'] . ' ' . $a['unidad_medida']) ?></td>
+                        <td><?= e(formatoCantidad($a['stock_actual']) . ' ' . unidadCorta($a['unidad_medida'])) ?></td>
+                        <td><?= e(formatoCantidad($a['stock_minimo_alerta']) . ' ' . unidadCorta($a['unidad_medida'])) ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

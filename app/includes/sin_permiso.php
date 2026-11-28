@@ -10,10 +10,10 @@ require __DIR__ . '/header.php';
 ?>
 <main class="contenedor sin-permiso">
     <div class="tarjeta sin-permiso__caja">
-        <img src="img/icono.png" alt="" width="72" height="72">
+        <img src="img/<?= $claseBody ? 'icono-oscuro.svg' : 'icono-claro.svg' ?>" alt="" width="72" height="72">
         <h1>No tienes permiso para ver esta página</h1>
         <p>Tu usuario (<?= e($usuario['rol']) ?>) no tiene acceso a esta sección. Si crees que es un error, avisa al administrador.</p>
-        <a class="btn btn--grande btn--listo" href="<?= e(paginaInicioPorRol($usuario['rol'])) ?>">Volver a mi inicio</a>
+        <a class="btn btn--grande btn--confirmar" href="<?= e(paginaInicioPorRol($usuario['rol'])) ?>">Volver a mi inicio</a>
     </div>
 </main>
 <?php require __DIR__ . '/footer.php'; ?>

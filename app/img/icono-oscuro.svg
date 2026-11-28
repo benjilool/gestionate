@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1034">
+  <!-- Logo GestiÓnate para fondos oscuros: la "Ó" como reloj de cocina.
+       Misma forma que GestiOnate_icono.png, con la paleta azul de la landing. -->
+  <circle cx="495" cy="580" r="324.5" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="119.5"/>
+  <path d="M495 255.5 A324.5 324.5 0 1 1 178 649.4" fill="none" stroke="#FFBD59" stroke-width="119.5" stroke-linecap="round"/>
+  <circle cx="495" cy="580" r="60" fill="#29A2BA"/>
+  <polygon points="494,188 648,17 853,17 682,188" fill="#29A2BA"/>
+</svg>

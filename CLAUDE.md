@@ -10,8 +10,17 @@ Proyecto de Especialidad TPE401 · Técnico en Programación y Análisis de Sist
 
 ## Fechas
 
-- **30/11/2026 (lunes)**: presentación de avance (se movió desde el 25/11) y cierre del informe y los anexos.
-- **7/12/2026** (confirmar si es el 9): examen final ante jurado. Son 7 láminas del formato "Resumen Ejecutivo" y una demo en vivo de 3 minutos de la función central, de principio a fin.
+- **30/11/2026 (lunes)**: presentación de avance (se movió desde el 25/11) y cierre del informe y los anexos, a mediana escala: con lo que se pide para ese día.
+- **2/12/2026 (miércoles)**: examen final ante jurado, la última instancia. Son 7 láminas del formato "Resumen Ejecutivo" y una demo en vivo de 3 minutos de la función central, de principio a fin. Para ese día todo integrado: rediseño, capturas nuevas, video publicitario y landing.
+
+## Rediseño en curso (rama `rediseno`, desde el 28/11/2026)
+
+- La app adopta la **paleta azul de la landing** de Ibacache (`--azul #24497B`, `--azul-noche #003463`, `--azul-medio #406195`, `--turquesa #29A2BA`, `--amarillo #FFBD59`, `--naranjo #FF914D`, fondo `#F4FAFC`), con tarjetas redondeadas y sombras suaves. La base de datos y las funciones NO cambian: es solo CSS y HTML.
+- El rojo, el amarillo y el verde quedan reservados para el semáforo y las alertas; por eso la marca deja de ser roja.
+- El logo (la "Ó" como reloj de cocina) se mantiene igual de forma; solo cambian sus colores.
+- La cocina sigue oscura, con alto contraste y botones grandes (se lee a distancia).
+- Lema: pendiente de acordar con Ibacache. Mayea prefiere "Pedidos y stock de tu cocina, en orden."; la landing usa "Tu stock, claro y al día."
+- `main` queda lista para la presentación del lunes; `rediseno` se une a `main` antes del examen. Después del rediseño hay que volver a sacar las capturas (informe y landing): las actuales de la landing muestran otra interfaz y el menú ficticio antiguo.
 
 ## Cómo levantar el proyecto (Windows + XAMPP, PowerShell)
 
@@ -61,7 +70,9 @@ app/
                              (al inicio + preparado + comprado − vendido − merma = sobra) y registro de mermas con sp_registrar_merma
   css/estilos.css            claro en el panel, oscuro (.modo-cocina) en la cocina. header.php lo enlaza con ?v=fecha del
                              archivo para que el navegador no use una copia vieja
-  img/                       favicon.png (64 px) e icono.png (192 px): la "Ó" como reloj de cocina
+  img/                       la "Ó" como reloj de cocina: icono-claro.svg (fondos claros: login, favicon) e icono-oscuro.svg
+                             (barra y cocina), redibujados con la geometría exacta del logo original; favicon.png (64 px) e
+                             icono.png (192 px) son respaldos en PNG para navegadores y celulares
 landing/                     landing page (a cargo de Ibacache)
 docs/                        Modelo_ER (png, pdf, mmd) y Casos_prueba_cierre_dia.md (tabla para la Sección 7 del portafolio)
 .claude/skills/              skill del proyecto: cierre-dia-y-pruebas. Las de auditoría (auditoria-portafolio-tpe401) y guion
@@ -94,8 +105,14 @@ Si cambias el esquema: actualiza `Base_de_datos.sql`, verifica que importe limpi
 - El almuerzo cuesta **$4.700**. Fondos: cazuela de vacuno, pollo arvejado y pescado frito. Agregados incluidos: arroz, fideos y puré. Bebestibles: bebida en lata, vino tinto en botella y cerveza en botella (los precios de estos son referenciales).
 - Tiempos: cazuela y pollo, unos 5 minutos. El pescado y las frituras son lo más lento; los 12 minutos que tiene el pescado en la base son **provisionales, por cronometrar**.
 - Cada mañana preparan porciones fijas (por ejemplo, 3 kg de arroz o 15 pollos). La carne, el pollo y el pescado se compran a diario; las bebidas y el alcohol, dos veces por semana. La dueña controla el stock a mano y quiere "algo fácil, como Excel" para controlar bebidas y almuerzo.
-- La garzona prefiere la comanda en papel. El pedido puede ingresarse desde la caja; la pantalla es para la cocina, con botones grandes y una capacitación.
-- No reportan comandas perdidas ni reclamos. **No hay que inventar ese problema.**
+- La garzona prefiere la comanda en papel. El pedido puede ingresarse desde la caja; la pantalla es para la cocina, con botones grandes y una capacitación. Aun así, la propuesta es tomar el pedido desde el celular, porque queda registrado de inmediato en caja y en cocina.
+- No reportan comandas perdidas ni reclamos. **No hay que atribuirle ese problema al piloto.** En la landing y el informe se pueden mencionar el desorden en hora punta o los clientes que cambian de plato como problemas frecuentes de los locales pequeños en general, no como algo que dijo la dueña.
+
+## Modelo de negocio (planes)
+
+- Piloto gratis con el restaurante con el que se trabajó desde el comienzo; luego, suscripción mensual por local.
+- Planes de la landing (precios referenciales, + IVA): Cocina $14.990, Cocina + Stock $24.990 y Completo $34.990.
+- Los límites por plan (por ejemplo "hasta 4 usuarios"), el respaldo diario y el soporte prioritario son parte del modelo de negocio futuro: **no están implementados** en el sistema. Si el jurado pregunta, se explican así.
 
 ## Reglas de código
 

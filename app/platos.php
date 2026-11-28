@@ -301,7 +301,7 @@ require __DIR__ . '/includes/header.php';
                 <?php endforeach; ?>
             </fieldset>
 
-            <button class="btn btn--grande btn--listo" type="submit">Guardar plato</button>
+            <button class="btn btn--grande btn--confirmar" type="submit">Guardar plato</button>
             <?php if ($editar): ?><a class="cancelar" href="platos.php">Cancelar</a><?php endif; ?>
         </form>
         <?php endif; ?>

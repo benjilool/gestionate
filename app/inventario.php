@@ -149,7 +149,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="text" name="detalle" value="<?= e($detalle) ?>" maxlength="<?= MAX_DETALLE ?>"
                        placeholder="Ej: proveedor o factura">
             </label>
-            <button class="btn btn--grande btn--listo" type="submit">Registrar entrada</button>
+            <button class="btn btn--grande btn--confirmar" type="submit">Registrar entrada</button>
         </form>
     </section>
 

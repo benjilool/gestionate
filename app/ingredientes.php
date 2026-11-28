@@ -162,7 +162,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="text" name="stock_minimo" value="<?= e($form['minimo']) ?>" inputmode="decimal"
                        autocomplete="off" placeholder="Ej: 0,5" required>
             </label>
-            <button class="btn btn--grande btn--listo" type="submit">Guardar</button>
+            <button class="btn btn--grande btn--confirmar" type="submit">Guardar</button>
             <?php if ($editar): ?><a class="cancelar" href="ingredientes.php">Cancelar</a><?php endif; ?>
         </form>
     </section>
