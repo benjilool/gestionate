@@ -172,10 +172,23 @@ a.modulo:hover { border-color: var(--tomate); }
 .modo-cocina .sin-permiso__caja { background: var(--carbon-2); border-color: var(--carbon-2); }
 .modo-cocina .sin-permiso__caja p { color: #bbb; }
 
+/* Cierre del día */
+.resumen--interno { margin: 0 0 1rem; }
+.resumen--interno .dato__num { font-size: 1.8rem; }
+.tabla--numeros td:not(:first-child), .tabla--numeros th:not(:first-child) { text-align: right; white-space: nowrap; }
+.btn--peligro-fuerte { background: var(--tomate); color: var(--blanco); }
+.btn--peligro-fuerte:hover { background: var(--tomate-osc); }
+
 .pie { text-align: center; color: var(--gris); font-size: .8rem; padding: 1rem; }
 
 @media (max-width: 600px) {
     .barra { gap: .75rem; }
+    .barra__usuario { margin-left: auto; }
     .barra__usuario span { display: none; }
+    /* El menú pasa a su propia fila de ancho completo, en vez de una columna angosta */
+    .barra__nav { order: 3; flex-basis: 100%; }
+    /* Tarjetas de resumen de a dos para no llenar la pantalla */
+    .resumen { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+    .dato__num { font-size: 1.7rem; }
     h1 { font-size: 1.35rem; }
 }

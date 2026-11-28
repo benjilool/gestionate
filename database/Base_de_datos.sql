@@ -13,10 +13,12 @@
 -- Lógica central (procedimientos):
 --   sp_descontar_stock_pedido  -> valida y descuenta stock según receta.
 --   sp_registrar_entrada       -> ingresa mercadería y reactiva platos.
+--   sp_registrar_merma         -> descuenta pérdidas (sobrante, vencido...).
 --   sp_cambiar_estado_pedido   -> avanza el pedido y registra los tiempos.
 -- Vistas:
 --   vista_cola_cocina          -> pantalla de cocina (FIFO + semáforo).
 --   vista_alertas_stock        -> ingredientes bajo el mínimo.
+--   vista_tiempos_preparacion  -> tiempo real vs. estimado (cierre del día).
 -- =====================================================================
 
 SET NAMES utf8mb4;
@@ -305,6 +307,59 @@ BEGIN
          stock_actual, p_motivo
   FROM ingredientes WHERE id_ingrediente = p_id_ingrediente;
 
+  CALL sp_actualizar_disponibilidad();
+END$$
+
+-- ---------------------------------------------------------------------
+-- Registra una merma: lo que se pierde sin venderse (sobrante del día,
+-- se quemó, vencido...). Resta el stock y deja el movimiento 'merma'.
+-- NO abre su propia transacción, igual que sp_descontar_stock_pedido:
+--   PHP hace beginTransaction() -> CALL sp_registrar_merma(...) -> commit()
+-- Así el FOR UPDATE mantiene bloqueada la fila hasta el commit y una venta
+-- simultánea no puede dejar el stock negativo.
+-- ---------------------------------------------------------------------
+CREATE PROCEDURE sp_registrar_merma(IN p_id_ingrediente INT,
+                                    IN p_cantidad DECIMAL(10,2),
+                                    IN p_id_usuario INT,
+                                    IN p_motivo VARCHAR(255))
+BEGIN
+  DECLARE v_stock DECIMAL(10,2) DEFAULT NULL;
+  DECLARE v_nombre VARCHAR(100);
+  DECLARE v_mensaje VARCHAR(255);
+
+  IF p_cantidad IS NULL OR p_cantidad <= 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'La cantidad debe ser mayor que cero';
+  END IF;
+
+  -- Leer y bloquear el stock del ingrediente
+  SELECT stock_actual, nombre INTO v_stock, v_nombre
+  FROM ingredientes
+  WHERE id_ingrediente = p_id_ingrediente
+  FOR UPDATE;
+
+  IF v_stock IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ingrediente no existe';
+  END IF;
+
+  -- No se puede perder más de lo que hay
+  IF p_cantidad > v_stock THEN
+    SET v_mensaje = CONCAT('La merma supera el stock de ', v_nombre,
+                           ' (quedan ', v_stock, ')');
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = v_mensaje;
+  END IF;
+
+  UPDATE ingredientes
+  SET stock_actual = stock_actual - p_cantidad
+  WHERE id_ingrediente = p_id_ingrediente;
+
+  INSERT INTO movimientos_inventario
+    (id_ingrediente, id_usuario, tipo, cantidad, stock_resultante, motivo)
+  VALUES
+    (p_id_ingrediente, p_id_usuario, 'merma', p_cantidad,
+     v_stock - p_cantidad, p_motivo);
+
+  -- Si con la merma ya no alcanza para un plato, se marca agotado
   CALL sp_actualizar_disponibilidad();
 END$$
 

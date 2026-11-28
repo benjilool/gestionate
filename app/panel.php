@@ -61,6 +61,7 @@ require __DIR__ . '/includes/header.php';
         <?php if ($usuario['rol'] === 'administrador'): ?>
             <a class="tarjeta modulo" href="platos.php"><strong>Platos y recetas</strong><span>Menú, categorías, ingredientes y recetas</span></a>
             <a class="tarjeta modulo" href="inventario.php"><strong>Inventario</strong><span>Stock, entradas e historial</span></a>
+            <a class="tarjeta modulo" href="cierre_dia.php"><strong>Cierre del día</strong><span>Vendido contra preparado, mermas y tiempos</span></a>
         <?php endif; ?>
     </section>
 </main>

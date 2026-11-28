@@ -57,10 +57,13 @@ app/
   ingredientes.php           administrador: nombre, unidad y stock mínimo. El stock no se edita aquí (solo entradas y ventas);
                              la unidad se bloquea si está en recetas o tiene movimientos; solo se elimina si no tiene uso
   cocina.php                 administrador y cocina: KDS desde vista_cola_cocina, botones Empezar / Listo al pase
-  css/estilos.css            claro en el panel, oscuro (.modo-cocina) en la cocina
+  cierre_dia.php             administrador: resumen del día (sin cancelados), tiempos reales vs. estimados, balance por ingrediente
+                             (al inicio + preparado + comprado − vendido − merma = sobra) y registro de mermas con sp_registrar_merma
+  css/estilos.css            claro en el panel, oscuro (.modo-cocina) en la cocina. header.php lo enlaza con ?v=fecha del
+                             archivo para que el navegador no use una copia vieja
   img/                       favicon.png (64 px) e icono.png (192 px): la "Ó" como reloj de cocina
 landing/                     landing page (a cargo de Ibacache)
-docs/                        Modelo_ER (png, pdf, mmd)
+docs/                        Modelo_ER (png, pdf, mmd) y Casos_prueba_cierre_dia.md (tabla para la Sección 7 del portafolio)
 .claude/skills/              skill del proyecto: cierre-dia-y-pruebas. Las de auditoría (auditoria-portafolio-tpe401) y guion
                              del examen (guion-examen-tpe401) están en la cuenta de claude.ai: no duplicarlas aquí
 .htaccess                    con Apache, bloquea database/, .git/, .claude/, los .md/.sql y el listado de carpetas
@@ -75,6 +78,7 @@ Tablas: `usuarios`, `categorias_platos`, `platos` (`tiempo_preparacion_minutos`,
 Procedimientos. **La lógica de stock vive aquí: no hay que duplicarla en PHP.**
 - `sp_descontar_stock_pedido(id_pedido, id_usuario)`: valida y descuenta según la receta. Lanza SIGNAL 45000 ("Stock insuficiente de: X") si falta algo. **No abre transacción propia.** En PHP el orden es `beginTransaction()` → INSERT pedido → INSERT detalles → CALL → `commit()`, y si hay error, `rollBack()`.
 - `sp_registrar_entrada(id_ingrediente, cantidad, id_usuario, motivo)`: suma stock, registra el movimiento y reactiva los platos.
+- `sp_registrar_merma(id_ingrediente, cantidad, id_usuario, motivo)`: valida cantidad > 0 y que no supere el stock (`SELECT … FOR UPDATE`), resta, registra `tipo = 'merma'` y actualiza la disponibilidad. **No abre transacción propia** (igual que el descuento por venta): PHP hace `beginTransaction()` → CALL → `commit()`.
 - `sp_cambiar_estado_pedido(id_pedido, estado)`: solo pendiente → en_preparacion → listo → entregado, y guarda las horas.
 - `sp_actualizar_disponibilidad()`: marca los platos agotados o disponibles según el stock.
 
@@ -103,9 +107,11 @@ Si cambias el esquema: actualiza `Base_de_datos.sql`, verifica que importe limpi
 - Diseño responsive, botones grandes en las vistas de cocina y caja, textos en español de Chile.
 - Comentarios en español, breves, que expliquen el porqué. El código tiene que poder defenderse en el examen: nada mágico ni innecesario.
 
-## Pendiente de código (único)
+## Cierre del día (hecho el 26/11/2026)
 
-**Cierre del día** (`cierre_dia.php`, solo administrador; activar su tarjeta en `panel.php` y el enlace en `header.php`):
+Implementado en `cierre_dia.php` según esta especificación; casos de prueba en `docs/Casos_prueba_cierre_dia.md` (17 aprobados). No quedan funciones pendientes de código. Mejoras posibles, solo si sobra tiempo: guardar `precio_unitario` en `detalle_pedidos` y un botón para cancelar pedidos.
+
+**Cierre del día** (`cierre_dia.php`, solo administrador; tarjeta en `panel.php` y enlace en `header.php`):
 
 1. **Vendido contra preparado (hoy):** por ingrediente, la suma de entradas del día (revisar en `inventario.php` qué valor guarda `motivo` para "Preparación del día" y "Compra"), las salidas por venta (`tipo = 'salida_venta'`), las mermas (`tipo = 'merma'`) y el stock actual que sobra.
 2. **Registrar merma:** formulario (ingrediente, cantidad, motivo: "Sobrante del día", "Se quemó", "Vencido"…). Debe pasar por un procedimiento nuevo, `sp_registrar_merma(id_ingrediente, cantidad, id_usuario, motivo)`, con el mismo estilo de `sp_registrar_entrada`: valida cantidad > 0 y que no supere el stock (con `SELECT … FOR UPDATE`), resta el stock, inserta en `movimientos_inventario` con `tipo = 'merma'` y `stock_resultante`, y llama a `sp_actualizar_disponibilidad()`. Agregarlo a `database/Base_de_datos.sql`.

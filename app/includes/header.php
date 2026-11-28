@@ -13,7 +13,8 @@ $usuario = usuarioActual();
     <title><?= e($tituloPagina ?? 'GestiÓnate') ?> · GestiÓnate</title>
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="apple-touch-icon" href="img/icono.png">
-    <link rel="stylesheet" href="css/estilos.css">
+    <?php // ?v=fecha del archivo: si el CSS cambia, el navegador no usa la copia vieja de su caché ?>
+    <link rel="stylesheet" href="css/estilos.css?v=<?= (int) filemtime(__DIR__ . '/../css/estilos.css') ?>">
 </head>
 <body class="<?= e($claseBody ?? '') ?>">
 <?php if ($usuario): ?>
@@ -29,6 +30,7 @@ $usuario = usuarioActual();
             <?php if ($usuario['rol'] === 'administrador'): ?>
                 <a href="inventario.php">Inventario</a>
                 <a href="platos.php">Platos</a>
+                <a href="cierre_dia.php">Cierre del día</a>
             <?php endif; ?>
             <?php if (in_array($usuario['rol'], ['administrador', 'cocina'], true)): ?>
                 <a href="cocina.php">Cocina</a>
