@@ -57,6 +57,8 @@ app/
   panel.php                  administrador y garzón: resumen del turno, agotados, alertas de stock y accesos a los módulos
   pedido_nuevo.php           garzón y administrador: mesa o para llevar, platos con cantidad y observación (oculta agotados);
                              confirma con transacción + sp_descontar_stock_pedido y muestra "Stock insuficiente de: X" si falla
+  mis_pedidos.php            garzón (solo los suyos) y administrador (todos): pedidos de hoy, los listos primero; el botón
+                             Entregado cierra el ciclo (listo → entregado con sp_cambiar_estado_pedido). Se recarga cada 20 s
   inventario.php             administrador: stock con alertas, entradas con sp_registrar_entrada e historial de movimientos_inventario
                              (filtrable con ?ver=id). El motivo se guarda como "Preparación del día" o "Compra", y si hay
                              detalle, "Compra · <detalle>": para filtrar usar LIKE 'Compra%'

@@ -224,6 +224,21 @@ a.modulo:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
 .btn--peligro-fuerte { background: var(--rojo); color: var(--blanco); box-shadow: 0 8px 22px rgba(255, 49, 49, .25); }
 .btn--peligro-fuerte:hover { background: var(--rojo-texto); }
 
+/* Mis pedidos (garzón): lo listo para retirar va arriba y resalta en verde */
+.mis-pedidos__resumen { margin: 0 0 1rem; }
+.mis-pedidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.pedido-garzon { display: flex; flex-direction: column; gap: .6rem; border-left: 6px solid var(--borde); }
+.pedido-garzon--listo { border-left-color: var(--verde); }
+.pedido-garzon--en_preparacion { border-left-color: var(--ambar); }
+.pedido-garzon--entregado { opacity: .6; }
+.pedido-garzon__cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+                      font-size: 1.15rem; color: var(--azul-noche); }
+.pedido-garzon__platos { margin: 0; padding-left: 1.1rem; }
+.pedido-garzon__meta { margin: 0; color: var(--texto-suave); font-size: .9rem; }
+.pedido-garzon form { margin: 0; }
+.etiqueta--en_preparacion { background: #FFF3DC; color: #8A5A00; }
+.etiqueta--pendiente, .etiqueta--entregado { background: var(--celeste); color: var(--texto-suave); }
+
 .pie { text-align: center; color: var(--texto-suave); font-size: .8rem; padding: 1rem; }
 
 @media (max-width: 600px) {

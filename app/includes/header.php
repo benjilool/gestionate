@@ -6,6 +6,7 @@ $usuario = usuarioActual();
 $menu = [
     'panel.php'        => ['Panel', ['administrador', 'garzon'], ['panel.php']],
     'pedido_nuevo.php' => ['Tomar pedido', ['administrador', 'garzon'], ['pedido_nuevo.php']],
+    'mis_pedidos.php'  => ['Mis pedidos', ['administrador', 'garzon'], ['mis_pedidos.php']],
     'inventario.php'   => ['Inventario', ['administrador'], ['inventario.php']],
     'platos.php'       => ['Platos', ['administrador'], ['platos.php', 'categorias.php', 'ingredientes.php']],
     'cierre_dia.php'   => ['Cierre del día', ['administrador'], ['cierre_dia.php']],
