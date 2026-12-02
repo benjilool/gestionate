@@ -1,0 +1,18 @@
+﻿CREDITOS DE LAS FOTOGRAFIAS (assets/img/fotos)
+Todas vienen de Wikimedia Commons con licencia libre. Se recortaron en cuadrado y se redimensionaron a 600x600 px.
+Formato: archivo | que muestra | titulo original | autor | licencia | pagina de origen
+
+plato_1.jpg | Carne al jugo con arroz (estofado de vacuno con arroz blanco) | Beef stew, rice and coleslaw.jpg | Chandapiwa Malema | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Beef_stew,_rice_and_coleslaw.jpg
+plato_2.jpg | Pollo a la plancha con pure | Grilled chicken with mashed potatoes fresh salad.jpg | Shark2025 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grilled_chicken_with_mashed_potatoes_fresh_salad.jpg
+plato_3.jpg | Pastel de papas chileno | Chilean Pastel de Papas.jpg | JuanAntonioRios19 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chilean_Pastel_de_Papas.jpg
+plato_4.jpg | Leche asada | Leche asada (Chile).jpg | Bakebread | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Leche_asada_(Chile).jpg
+plato_5.jpg | Bebidas en lata (vistas desde arriba) | Soda Cans Pexels Breakingpic 3008.jpg | Breakingpic | CC0 | https://commons.wikimedia.org/wiki/File:Soda_Cans_Pexels_Breakingpic_3008.jpg
+plato_6.jpg | Pescado frito apanado con pure | Kokkikartano fish fillet at the office.jpg | JIP | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kokkikartano_fish_fillet_at_the_office.jpg
+ingrediente_1.jpg | Corte de carne de vacuno crudo | Standing-rib-roast.jpg | Michael C. Berch, aka MCB at en.wikipedia | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Standing-rib-roast.jpg
+ingrediente_2.jpg | Pechuga de pollo cruda | Raw chicken slices.jpg | kakyusei | CC0 | https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg
+ingrediente_3.jpg | Arroz blanco crudo | Uncooked ST25 rice on bamboo surface.jpg | VinhNguyen.1257 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg
+ingrediente_4.jpg | Papas | Kartoffeln (25783817312).jpg | huber.edith | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Kartoffeln_(25783817312).jpg
+ingrediente_5.jpg | Carne molida cocida con cebolla (tipo pino) | Cooking oturtma.jpg | E4024 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cooking_oturtma.jpg
+ingrediente_6.jpg | Porcion de flan (creme caramel), aproximacion a la leche asada | Crème Caramel (Caramel Custard).jpg | Donvikro | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_Caramel_(Caramel_Custard).jpg
+ingrediente_7.jpg | Lata de bebida de 12 oz (355 ml), vista desde arriba | 12-ounce Aluminum Soda Can (32569592188).jpg | Tony Webster from Minneapolis, Minnesota, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:12-ounce_Aluminum_Soda_Can_(32569592188).jpg
+ingrediente_8.jpg | Filetes de pescado blanco crudo (bacalao) | Cod fillet.jpg | Tiia Monto | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cod_fillet.jpg

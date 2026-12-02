@@ -1,0 +1,1 @@
+Fotos propias de platos e ingredientes: plato_<id>.jpg o ingrediente_<id>.jpg (tambien .png o .webp). Si no hay foto se usa una ilustracion.

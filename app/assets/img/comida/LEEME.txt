@@ -1,0 +1,3 @@
+Ilustraciones: Fluent Emoji de Microsoft (licencia MIT), tomadas del paquete @lobehub/fluent-emoji-3d 1.1.0.
+Estan guardadas aqui para que la app funcione sin internet.
+Para usar una FOTO propia: guardar el archivo en assets/img/fotos/ con el nombre plato_<id>.jpg o ingrediente_<id>.jpg (tambien .png o .webp).

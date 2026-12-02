@@ -1,7 +1,8 @@
 <?php
-/** Punto de entrada: envía al login o a la página del rol. */
-require_once __DIR__ . '/includes/auth.php';
+// Página de entrada: si ya inició sesión va a su inicio; si no, al login.
+require_once __DIR__ . '/includes/sesion.php';
 
-$usuario = usuarioActual();
-header('Location: ' . ($usuario ? paginaInicioPorRol($usuario['rol']) : 'login.php'));
-exit;
+if (!empty($_SESSION['rol'])) {
+    redirigir(inicio_por_rol($_SESSION['rol']));
+}
+redirigir(URL_BASE . '/login.php');
