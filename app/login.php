@@ -76,7 +76,7 @@ $aviso = $avisos[$_GET['msg'] ?? ''] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Iniciar sesión · GestiÓnate</title>
     <link href="<?= URL_BASE ?>/assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= URL_BASE ?>/assets/css/estilos.css?v=3.0" rel="stylesheet">
+    <link href="<?= URL_BASE ?>/assets/css/estilos.css?v=3.1" rel="stylesheet">
     <link rel="icon" href="<?= URL_BASE ?>/assets/img/icono.svg" type="image/svg+xml">
 </head>
 <body class="fondo-login">

@@ -68,7 +68,7 @@ function es_actual(string $ruta, string $pagina_actual): bool
     <title><?= e($titulo ?? 'GestiÓnate') ?> · GestiÓnate</title>
     <link rel="icon" href="<?= URL_BASE ?>/assets/img/icono.svg" type="image/svg+xml">
     <link href="<?= URL_BASE ?>/assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= URL_BASE ?>/assets/css/estilos.css?v=3.0" rel="stylesheet">
+    <link href="<?= URL_BASE ?>/assets/css/estilos.css?v=3.1" rel="stylesheet">
 </head>
 <body class="app rol-<?= e($usuario['rol']) ?>"<?php if ($usuario['rol'] === 'garzon'): ?> data-avisos="<?= URL_BASE ?>/garzon/avisos.php" data-mis-pedidos="<?= URL_BASE ?>/garzon/inicio.php"<?php endif; ?>>
 <?php if ($usuario['rol'] === 'garzon'): ?>

@@ -3,36 +3,115 @@
 // Nada de esto es obligatorio: si JavaScript falla, la app igual funciona.
 // =================================================================
 
-// Si la página tiene un elemento con data-autorecarga="30",
-// se recarga sola cada 30 segundos (cocina) y muestra la cuenta regresiva.
-// Si ese elemento es un botón, sirve para pausar y reanudar (da tiempo para leer).
-document.addEventListener('DOMContentLoaded', function () {
-    var marca = document.querySelector('[data-autorecarga]');
-    if (!marca) return;
-    var total = parseInt(marca.getAttribute('data-autorecarga'), 10) || 30;
-    var segundos = total;
-    var pausado = false;
-    var cuenta = document.getElementById('cuenta-regresiva');
-    var texto = document.getElementById('texto-recarga');
+// ----- Pantallas "en vivo": cocina y Mis pedidos del garzón -----
+// Las partes de la página marcadas con data-vivo se actualizan solas:
+// cada 4 segundos se le piden al servidor solo esas partes y se cambia
+// lo que sea distinto. La página no se recarga, no salta arriba ni parpadea.
+(function () {
+    var primera = document.querySelector('[data-vivo-url]');
+    if (!primera || !window.fetch) { return; }
+    var direccion = primera.getAttribute('data-vivo-url');
+    var pausado = false, ocupado = false, vueltas = 0;
+    var TEXTOS = { verde: 'A tiempo', amarillo: 'Por vencer', rojo: 'Atrasado' };
 
-    if (marca.tagName === 'BUTTON') {
-        marca.addEventListener('click', function () {
-            pausado = !pausado;
-            marca.setAttribute('aria-pressed', pausado ? 'true' : 'false');
-            if (texto) {
-                texto.innerHTML = pausado ? 'Pausa'
-                                          : '<span id="cuenta-regresiva">' + segundos + '</span> s';
-                cuenta = document.getElementById('cuenta-regresiva');
+    // Reloj de cada tarjeta de cocina: avanza cada segundo y cambia la luz del
+    // semáforo (verde hasta el 80 % del tiempo estimado, naranja hasta el 100 %, rojo después)
+    function pintarRelojes(avanzar) {
+        var atrasados = 0;
+        document.querySelectorAll('.tarjeta-kds[data-seg]').forEach(function (tarjeta) {
+            var seg = parseInt(tarjeta.getAttribute('data-seg'), 10) || 0;
+            if (avanzar) { seg++; tarjeta.setAttribute('data-seg', seg); }
+            var reloj = tarjeta.querySelector('[data-reloj]');
+            if (reloj) { reloj.textContent = Math.floor(seg / 60) + ':' + String(seg % 60).padStart(2, '0'); }
+            if (tarjeta.getAttribute('data-corre') !== '1') { return; }   // en espera: sin semáforo
+            var estimado = (parseInt(tarjeta.getAttribute('data-est'), 10) || 1) * 60;
+            var luz = seg < estimado * 0.8 ? 'verde' : (seg <= estimado ? 'amarillo' : 'rojo');
+            if (luz === 'rojo') { atrasados++; }
+            if (!tarjeta.classList.contains(luz)) {
+                tarjeta.classList.remove('verde', 'amarillo', 'rojo');
+                tarjeta.classList.add(luz);
+                var texto = tarjeta.querySelector('[data-luz]');
+                if (texto) { texto.textContent = TEXTOS[luz]; }
             }
         });
+        var aviso = document.querySelector('[data-atrasados]');
+        if (aviso) { aviso.hidden = atrasados === 0; aviso.querySelector('b').textContent = atrasados; }
     }
-    setInterval(function () {
-        if (pausado) return;
-        segundos--;
-        if (cuenta) cuenta.textContent = segundos;
-        if (segundos <= 0) window.location.reload();
-    }, 1000);
-});
+    setInterval(function () { pintarRelojes(true); }, 1000);
+
+    // Pide las partes al servidor y reemplaza solo las que cambiaron
+    function actualizar() {
+        if (ocupado) { return; }
+        ocupado = true;
+        fetch(direccion, { credentials: 'same-origin', cache: 'no-store' })
+            .then(function (respuesta) {
+                // Si la sesión venció, el servidor manda al login: ahí sí se recarga
+                if (respuesta.redirected || !respuesta.ok) { location.reload(); throw new Error('sesion'); }
+                return respuesta.text();
+            })
+            .then(function (html) {
+                var caja = document.createElement('div');
+                caja.innerHTML = html;
+                caja.querySelectorAll('[data-vivo]').forEach(function (nueva) {
+                    var actual = document.querySelector('[data-vivo="' + nueva.getAttribute('data-vivo') + '"]');
+                    if (!actual) { return; }
+                    if (actual.getAttribute('data-firma') === nueva.getAttribute('data-firma')) {
+                        // Nada cambió: solo se ponen los relojes a la hora del servidor
+                        nueva.querySelectorAll('[data-pedido][data-seg]').forEach(function (t) {
+                            var mia = actual.querySelector('[data-pedido="' + t.getAttribute('data-pedido') + '"]');
+                            if (mia) { mia.setAttribute('data-seg', t.getAttribute('data-seg')); }
+                        });
+                        return;
+                    }
+                    // Cambió: se anota qué pedidos ya estaban, para animar solo los nuevos
+                    var antes = {};
+                    actual.querySelectorAll('[data-pedido]').forEach(function (t) { antes[t.getAttribute('data-pedido')] = true; });
+                    actual.innerHTML = nueva.innerHTML;
+                    actual.setAttribute('data-firma', nueva.getAttribute('data-firma'));
+                    actual.querySelectorAll('[data-pedido]').forEach(function (t) {
+                        if (!antes[t.getAttribute('data-pedido')]) { t.classList.add('recien-llegado'); }
+                    });
+                });
+                pintarRelojes(false);
+                // Marca para saber desde afuera que la pantalla ya se actualizó
+                vueltas++;
+                document.body.setAttribute('data-vivo-vueltas', vueltas);
+                document.dispatchEvent(new CustomEvent('vivo-actualizado'));
+            })
+            .catch(function () {})
+            .then(function () { ocupado = false; });
+    }
+    setInterval(function () { if (!pausado && !document.hidden) { actualizar(); } }, 4000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !pausado) { actualizar(); } });
+
+    // Botón para pausar y seguir (da tiempo para leer con calma)
+    var boton = document.getElementById('pausar-vivo');
+    if (boton) {
+        boton.addEventListener('click', function () {
+            pausado = !pausado;
+            boton.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+            boton.classList.toggle('pausado', pausado);
+            document.getElementById('texto-vivo').textContent = pausado ? 'Pausa' : 'En vivo';
+            if (!pausado) { actualizar(); }
+        });
+    }
+
+    // Botones "Preparar", "Listo" y "Entregar": se envían sin recargar la página
+    document.addEventListener('submit', function (evento) {
+        var form = evento.target;
+        if (!form.closest || !form.closest('[data-vivo]') || !/cambiar_estado\.php$/.test(form.getAttribute('action') || '')) { return; }
+        evento.preventDefault();
+        var boton = form.querySelector('button');
+        if (boton) { boton.disabled = true; }
+        fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
+            .then(function (respuesta) { return respuesta.json(); })
+            .then(function (datos) {
+                if (!datos.ok) { location.reload(); return; }   // algo falló: al recargar se ve el aviso
+                actualizar();
+            })
+            .catch(function () { location.reload(); });
+    });
+})();
 
 // Modo pantalla de la cocina: fondo oscuro y letra grande para la TV.
 // Se recuerda en este navegador (si el navegador no lo permite, igual funciona).

@@ -190,3 +190,8 @@ Se retiraron la página Radar de porciones y la Carta viva por QR para dejar sol
 
 ## Versión 2.4 (1/12/2026): Resumen del día
 Dentro de **Plan del día** hay dos pestañas: "Plan" (qué se espera vender y qué comprar) y "Resumen del día" (`admin/resumen.php`, qué pasó de verdad). El resumen muestra la venta, los pedidos, las porciones vendidas frente a las que esperaba el plan, el porcentaje de pedidos a tiempo y, para cada ingrediente, la cuenta del día: **había + compra − venta − merma = queda**. Con las flechas o tocando la fecha (se despliega un calendario propio de la app, con los días con ventas marcados) se revisan días anteriores; no deja elegir días futuros. No guarda nada nuevo ni cambia la base: lee `pedidos`, `detalle_pedidos` y `movimientos_inventario`.
+
+## Versión 3.1: cocina en vivo
+- La pantalla de cocina muestra los pedidos en tarjetas chicas, para verlos todos de una mirada. La franja de arriba de cada tarjeta es el semáforo: verde (a tiempo), naranja (por vencer, desde el 80 % del tiempo estimado) y rojo (atrasado).
+- El reloj de cada pedido avanza a la vista. Con el interruptor "Desde el envío" se elige si corre desde que el garzón envía el pedido o desde que la cocina aprieta "Preparar". El ajuste se guarda en config/ajustes.json (la base sigue con 8 tablas).
+- Cocina y "Mis pedidos" se actualizan solas cada 4 segundos, sin recargar la página.

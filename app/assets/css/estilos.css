@@ -51,6 +51,10 @@
     --status-danger: #C2362B;
     --status-danger-soft: rgba(194, 54, 43, 0.12);
     --status-danger-line: rgba(194, 54, 43, 0.35);
+    --kds-verde: #1B7F4B;  --kds-verde-texto: #FFFFFF;
+    --kds-ambar: #F5A524;  --kds-ambar-texto: #2B1B00;
+    --kds-rojo: #C62828;   --kds-rojo-texto: #FFFFFF;
+    --kds-espera: #6B7280; --kds-espera-texto: #FFFFFF;
     --veil: rgba(255, 255, 255, 0.16);
     --overlay: rgba(28, 25, 23, 0.42);
     --shadow-color: rgba(84, 56, 28, 0.10);
@@ -107,6 +111,10 @@
     --status-danger: #FF8278;
     --status-danger-soft: rgba(255, 130, 120, 0.15);
     --status-danger-line: rgba(255, 130, 120, 0.40);
+    --kds-verde: #35B873;  --kds-verde-texto: #06150D;
+    --kds-ambar: #F5A524;  --kds-ambar-texto: #201400;
+    --kds-rojo: #F0564E;   --kds-rojo-texto: #1C0504;
+    --kds-espera: #8B93A1; --kds-espera-texto: #0E1116;
     --veil: rgba(255, 255, 255, 0.07);
     --overlay: rgba(0, 0, 0, 0.60);
     --shadow-color: rgba(0, 0, 0, 0.30);
@@ -666,19 +674,6 @@ a.dato:active { transform: scale(.97); }
 }
 
 /* Modo pantalla: para la TV o el monitor de la cocina (fondo oscuro, letra grande) */
-body.modo-pantalla { background: var(--accent); padding-left: 0 !important; padding-bottom: 16px; }
-body.modo-pantalla .lateral, body.modo-pantalla .nav-abajo, body.modo-pantalla .pie, body.modo-pantalla .barra-app .saludo { display: none !important; }
-body.modo-pantalla .contenido-ancho { max-width: none; }
-body.modo-pantalla .cabecera h1 { font-size: 2.2rem; }
-body.modo-pantalla .card { background: var(--accent); color: var(--on-accent); box-shadow: none; }
-body.modo-pantalla .card-footer { background: var(--accent) !important; border-color: var(--accent); }
-body.modo-pantalla .tarjeta-kds .platos-kds li { color: var(--on-accent); font-size: 1.45rem; border-color: var(--accent); }
-body.modo-pantalla .tarjeta-kds .platos-kds .obs { color: var(--status-warn-line); }
-body.modo-pantalla .reloj-kds { color: var(--on-accent); font-size: 2rem; }
-body.modo-pantalla .text-muted { color: var(--on-accent-muted) !important; }
-body.modo-pantalla .fw-bold { color: var(--on-accent); }
-body.modo-pantalla .resumen-cocina .pieza { background: var(--accent); color: var(--on-accent); box-shadow: none; }
-body.modo-pantalla .tarjeta-hero { background: var(--accent); color: var(--on-accent); }
 
 /* ---------- Inicio de sesión ---------- */
 body.fondo-login {
@@ -955,10 +950,6 @@ a.dato:hover { transform: none; box-shadow: none; border-color: var(--border); }
 @media (max-width: 420px) { .item-plato .mini.grande { width: 60px; height: 60px; } }
 
 /* Modo pantalla de cocina: sigue oscuro */
-body.modo-pantalla { background: var(--accent); }
-body.modo-pantalla .cabecera h1, body.modo-pantalla .barra-app { color: var(--on-accent); }
-body.modo-pantalla .card { border-color: var(--accent); }
-body.modo-pantalla .barra-app.con-fondo { background: var(--accent); box-shadow: none; }
 .lista-platos { align-items: start; }
 @media (max-width: 480px) {
     .item-plato { gap: 4px 10px; padding: 10px; }
@@ -977,7 +968,6 @@ details.ayuda summary::before { content: "?"; width: 20px; height: 20px; border-
 .chip-plato .mini { background: transparent; width: 30px; height: 30px; }
 .chip-plato .mini img { width: 100%; height: 100%; }
 .resumen-cocina .pieza { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); box-shadow: none; }
-body.modo-pantalla .mini { background: var(--veil); }
 .list-group-item { border-color: var(--border); }
 .tarjeta-radar { border-left-width: 1px; border-left-color: var(--border) !important; }
 
@@ -1435,8 +1425,6 @@ details.menu-fotos[open] > summary > .icono { transform: rotate(-90deg); }
 .tarjeta-kds .platos-kds .cantidad { min-width: 34px; font-size: 1.7rem; font-weight: 800; text-align: center; color: var(--accent-text); }
 .tarjeta-kds .platos-kds .obs { display: flex; align-items: center; gap: 4px; }
 .tarjeta-kds .reloj-kds { line-height: 1; }
-body.modo-pantalla .tarjeta-kds .platos-kds .cantidad { color: var(--on-accent); }
-body.modo-pantalla .fotos-platos b { border-color: transparent; }
 
 /* ---------- Ayudas y explicaciones: escondidas en un desplegable ---------- */
 details.ayuda { border-radius: 22px; }
@@ -1551,3 +1539,63 @@ details.calendario[open] > summary { border-color: var(--accent); }
 .pasos-texto .actual { font-weight: 800; color: var(--text-primary); }
 .pasos-texto .actual .icono { width: 20px; height: 20px; }
 .pasos-texto .pendiente { opacity: .55; }
+
+
+/* =================================================================
+   COCINA 3.1: tarjetas chicas en grilla, semáforo a la vista
+   y modo pantalla sin relleno de color
+   ================================================================= */
+/* Grilla: caben tantas tarjetas por fila como permita el ancho de la pantalla */
+.rejilla-kds { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 12px; align-items: start; }
+.tarjeta-kds { --luz: var(--kds-verde); --luz-texto: var(--kds-verde-texto);
+               border: 0; border-top: 0; border-radius: 20px; overflow: hidden; height: auto; animation: none; }
+.tarjeta-kds.amarillo { --luz: var(--kds-ambar); --luz-texto: var(--kds-ambar-texto); }
+.tarjeta-kds.rojo { --luz: var(--kds-rojo); --luz-texto: var(--kds-rojo-texto); animation: none; }
+.tarjeta-kds.espera { --luz: var(--kds-espera); --luz-texto: var(--kds-espera-texto); }
+
+/* Franja de arriba: toda del color del semáforo */
+.cabeza-kds { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--luz); color: var(--luz-texto); transition: background-color 400ms ease; }
+.cabeza-kds .insignia-mesa { width: 44px; height: 44px; border-radius: 13px; font-size: 1.25rem; background: var(--card-surface); color: var(--text-primary); box-shadow: none; }
+.cabeza-kds .insignia-mesa small { font-size: .5rem; margin-top: 2px; }
+.cabeza-kds .quien { flex: 1; min-width: 0; font-size: .74rem; line-height: 1.25; }
+.cabeza-kds .quien b { display: block; font-size: .86rem; }
+.cabeza-kds .quien span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .92; }
+.cabeza-kds .tiempo { text-align: right; line-height: 1.1; }
+.cabeza-kds .reloj-kds { font-size: 1.3rem; color: inherit; line-height: 1; }
+.cabeza-kds .reloj-kds small { font-size: .72rem; font-weight: 700; opacity: .85; }
+.cabeza-kds .luz { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
+/* Atrasado: la franja roja late suave para llamar la atención */
+.tarjeta-kds.rojo .cabeza-kds { animation: latido-kds 1.6s ease-in-out infinite; }
+@keyframes latido-kds { 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .tarjeta-kds.rojo .cabeza-kds { animation: none; } }
+
+.tarjeta-kds .platos-kds { padding: 4px 10px; }
+.tarjeta-kds .platos-kds li { padding: 5px 0; gap: 8px; font-size: .92rem; line-height: 1.2; }
+.tarjeta-kds .platos-kds .mini { width: 34px; height: 34px; }
+.tarjeta-kds .platos-kds .cantidad { min-width: 22px; font-size: 1.2rem; }
+.tarjeta-kds .platos-kds .obs { font-size: .76rem; }
+.tarjeta-kds .pie-kds { padding: 4px 10px 10px; }
+.tarjeta-kds .pie-kds .btn { min-height: 44px; padding: 6px 10px; border-radius: 14px; }
+/* Pedido que acaba de llegar: entra suave, el resto no se mueve */
+.tarjeta-kds.recien-llegado { animation: aparecer .4s ease-out; }
+
+/* Resumen de arriba: contadores y platos por cocinar en una sola fila */
+.resumen-kds { display: flex; align-items: center; gap: 10px; }
+.resumen-kds .fotos-platos.grandes { gap: 12px; padding: 2px 2px 6px; }
+.resumen-kds .fotos-platos.grandes .mini { width: 52px; height: 52px; }
+.resumen-kds .fotos-platos.grandes b { min-width: 24px; height: 24px; font-size: .85rem; }
+
+/* Interruptor "Desde el envío / Desde Preparar" y botón "En vivo" */
+.interruptor { display: inline-flex; align-items: center; gap: 6px; }
+.interruptor .perilla { width: 30px; height: 18px; border-radius: 999px; background: var(--surface-3); position: relative; flex: 0 0 auto; transition: background-color 200ms ease; }
+.interruptor .perilla::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--card-surface); box-shadow: 0 1px 3px var(--shadow-strong-color); transition: transform 200ms ease; }
+.interruptor.activo .perilla { background: var(--kds-verde); }
+.interruptor.activo .perilla::after { transform: translateX(12px); }
+#pausar-vivo.pausado .punto-vivo { background: var(--kds-espera); animation: none; }
+
+/* Modo pantalla (TV de la cocina): se esconde el menú y se usa todo el ancho.
+   Las tarjetas se ven igual que siempre, con los colores del tema. */
+body.modo-pantalla { padding-left: 0 !important; padding-bottom: 16px; }
+body.modo-pantalla .lateral, body.modo-pantalla .nav-abajo, body.modo-pantalla .pie, body.modo-pantalla .barra-app .saludo { display: none !important; }
+body.modo-pantalla .contenido-ancho { max-width: none; }
+body.modo-pantalla .rejilla-kds { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }

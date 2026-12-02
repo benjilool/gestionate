@@ -68,3 +68,9 @@ La primera versión se veía casi igual a la anterior. Con la referencia (app de
 ## 2.4: Resumen del día (1/12/2026, pedido por Benja)
 - `admin/resumen.php`, pestaña dentro del Plan del día (no es una opción aparte del menú; usa `$pagina_menu` para dejar marcado "Plan del día").
 - Idea tomada del "Cierre del día" de la app del compañero, escrita de nuevo sobre nuestras 8 tablas. No hay columna "preparado" porque nuestra base no registra producción, solo compras, ventas y mermas.
+
+## 3.1: Cocina en vivo
+- Cocina: tarjetas chicas en grilla (`.rejilla-kds`), con la franja de arriba del color del semáforo (`.cabeza-kds`; tokens `--kds-verde/-ambar/-rojo/-espera` en los dos bloques de tema). Verde bajo el 80 % del tiempo estimado, naranja hasta el 100 %, rojo después. El reloj avanza cada segundo en la pantalla (app.js, `data-seg` y `data-est`).
+- Interruptor "Desde el envío / Desde Preparar" (botón `#reloj-desde-envio` en Cocina): se guarda en `config/ajustes.json` con `includes/ajustes.php` y `acciones/guardar_ajuste.php`. No se agregó ninguna tabla.
+- Pantallas en vivo: las partes con `data-vivo` (cocina: `includes/cola_cocina.php` + `cocina/cola.php`; garzón: `includes/mis_pedidos.php` + `garzon/pedidos.php`) se piden cada 4 s y solo se redibujan si cambió su `data-firma`. Los botones Preparar, Listo y Entregar se envían con fetch (cambiar_estado.php responde JSON si llega `X-Requested-With: fetch`). Tras cada actualización, `body[data-vivo-vueltas]` aumenta y se lanza el evento `vivo-actualizado`.
+- Modo pantalla: solo esconde el menú y usa todo el ancho; ya no pinta las tarjetas con el color de acento.
